@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique de Livres - Belle Librairie</title>
+    <style>
+        body {
+            font-family: 'Dancing Script', cursive, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff5f7;
+            color: #555;
+            background-image: url('https://transparenttextures.com/patterns/flowers.png');
+        }
+        h1, h2 {
+            color: #d23669;
+            border-bottom: 2px solid #ffb7c5;
+            padding-bottom: 10px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+        }
+        .book-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(255, 182, 193, 0.3);
+            margin-bottom: 30px;
+            border: 1px solid #ffdfea;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ffb7c5;
+            border-radius: 25px;
+            font-size: 16px;
+            background-color: #fff9fb;
+            color: #d23669;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .book-info {
+            background-color: #fff9fb;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 6px solid #ffb7c5;
+            display: flex;
+            gap: 25px;
+            box-shadow: 0 2px 4px rgba(255, 182, 193, 0.2);
+        }
+        .book-cover {
+            width: 160px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(210, 54, 105, 0.2);
+            border: 3px solid white;
+        }
+        .book-details {
+            flex: 1;
+        }
+        button {
+            background-color: #ff9eb5;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(210, 54, 105, 0.2);
+        }
+        button:hover {
+            background-color: #d23669;
+            transform: translateY(-2px);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 6px rgba(255, 182, 193, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #ffdfea;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #ffb7c5;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #fff9fb;
+        }
+        .total {
+            font-weight: bold;
+            font-size: 1.3em;
+            text-align: right;
+            margin-top: 20px;
+            color: #d23669;
+            font-family: 'Dancing Script', cursive;
+        }
+        hr {
+            border: 0;
+            height: 2px;
+            background-image: linear-gradient(to right, rgba(255, 182, 193, 0), rgba(255, 182, 193, 0.75), rgba(255, 182, 193, 0));
+            margin: 40px 0;
+        }
+        .action-btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            background-color: #ffdfea;
+            color: #d23669;
+        }
+        .action-btn:hover {
+            background-color: #d23669;
+            color: white;
+        }
+        .cart-book-cover {
+            width: 60px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(210, 54, 105, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d23669;
+            font-weight: bold;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+    </style>
+</head>
+<body>
+    <div class="book-container">
+        <h1>🌸 Belle Librairie 🌸</h1>
+        
+        <label for="liste-livres">Sélectionnez un livre :</label>
+        <select id="liste-livres" onchange="afficher()">
+            <option value="">-- Choisissez un livre --</option>
+        </select>
+        
+        <div id="details-livre" class="book-info" style="display: none;">
+            <img id="image-livre" class="book-cover" src="" alt="Couverture du livre">
+            <div class="book-details">
+                <h3 id="titre-livre" style="color: #d23669;"></h3>
+                <p><strong>ISBN :</strong> <span id="isbn-livre"></span></p>
+                <p><strong>Prix :</strong> <span id="prix-livre"></span> DH</p>
+                <button onclick="ajouter()">💖 Ajouter au panier</button>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="book-container">
+        <h2>🛍️ Mon Panier</h2>
+        
+        <table id="panier">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>ISBN</th>
+                    <th>Titre</th>
+                    <th>Prix (DH)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+               
+            </tbody>
+        </table>
+        
+        <div id="total-panier" class="total">Total à payer: 0 DH</div>
+    </div>
+    <script>
+      
+        const livres = [
+            { 
+                ISBN: "1001", 
+                Titre: "Silent Lies", 
+                Prix: 99.00,
+                image: "./ae6a674f-9b03-4472-a12c-45c6bfc1b1bd.jpg"
+            },
+            { 
+                ISBN: "1002", 
+                Titre: "Darkest Sins", 
+                Prix: 110.00,
+                image: "./c4a6c8c2-7714-4561-accd-7e860779acef.jpg"
+            },
+            { 
+                ISBN: "1003", 
+                Titre: "Broken Whispers", 
+                Prix: 89.00,
+                image: "./CELTICLADY'S REVIEWS_ Broken Whispers by Neva….jpg"
+            },
+            { 
+                ISBN: "1004", 
+                Titre: "Painted Scars", 
+                Prix: 95.00,
+                image: "./27bb1b09-5774-4f61-b44c-f1b8741c55da.jpg"
+            },
+            { 
+                ISBN: "1005", 
+                Titre: "Sweet prison", 
+                Prix: 99.00,
+                image: "./Massimo & Zahara.jpg"
+            },
+            { 
+                ISBN: "1006", 
+                Titre: "Stolen toutches", 
+                Prix: 99.00,
+                image: "./620ce411-3246-415c-aad4-2a0435d60f03.jpg"
+            },
+             { 
+                ISBN: "1007", 
+                Titre: "Burned dreams", 
+                Prix: 99.00,
+                image: "./4556c867-d9dd-4042-8cc0-4c2622c70357.jpg"
+            },
+        ];
+
+        let panier = [];
+
+        function charger(){
+            var liste_livres = document.getElementById("liste-livres");
+            
+     
+            liste_livres.innerHTML = '<option value="">-- Choisissez un livre --</option>';
+            
+           
+            livres.forEach(livre => {
+                const option = document.createElement('option');
+                option.value = livre.ISBN;
+                option.textContent = `${livre.Titre}`;
+                liste_livres.appendChild(option);
+            });
+        }
+
+        function afficher() {
+            const select = document.getElementById("liste-livres");
+            const isbn = select.value;
+            const detailsLivre = document.getElementById("details-livre");
+
+            if (isbn === "") {
+                detailsLivre.style.display = "none";
+                return;
+            }
+
+            const livre = livres.find(l => l.ISBN === isbn);
+            if (livre) {
+                document.getElementById("titre-livre").textContent = livre.Titre;
+                document.getElementById("isbn-livre").textContent = livre.ISBN;
+                document.getElementById("prix-livre").textContent = livre.Prix;
+                document.getElementById("image-livre").src = livre.image;
+                document.getElementById("image-livre").alt = `Couverture de ${livre.Titre}`;
+                detailsLivre.style.display = "flex";
+            }
+        }
+
+        function ajouter() {
+            const select = document.getElementById("liste-livres");
+            const isbn = select.value;
+            const livre = livres.find(l => l.ISBN === isbn);
+
+            if (livre) {
+                panier.push(livre);
+                mettreAJourPanier();
+             
+                const btn = document.querySelector("#details-livre button");
+                btn.textContent = "✓ Ajouté!";
+                btn.style.backgroundColor = "#9bdd9b";
+                setTimeout(() => {
+                    btn.textContent = "💖 Ajouter au panier";
+                    btn.style.backgroundColor = "#ff9eb5";
+                }, 1000);
+            }
+        }
+
+        function supprimer(index) {
+            panier.splice(index, 1);
+            mettreAJourPanier();
+        }
+
+        function mettreAJourPanier() {
+            const tbody = document.querySelector("#panier tbody");
+            tbody.innerHTML = "";
+
+            let total = 0;
+
+            panier.forEach((livre, index) => {
+                const row = document.createElement("tr");
+                
+               
+                const cellImage = document.createElement("td");
+                const img = document.createElement("img");
+                img.src = livre.image;
+                img.alt = `Couverture de ${livre.Titre}`;
+                img.className = "cart-book-cover";
+                cellImage.appendChild(img);
+                row.appendChild(cellImage);
+                
+                const cellIsbn = document.createElement("td");
+                cellIsbn.textContent = livre.ISBN;
+                row.appendChild(cellIsbn);
+                
+                const cellTitre = document.createElement("td");
+                cellTitre.textContent = livre.Titre;
+                row.appendChild(cellTitre);
+                
+                const cellPrix = document.createElement("td");
+                cellPrix.textContent = livre.Prix;
+                row.appendChild(cellPrix);
+                
+                const cellAction = document.createElement("td");
+                const btnSupprimer = document.createElement("button");
+                btnSupprimer.textContent = "🗑️ Supprimer";
+                btnSupprimer.className = "action-btn";
+                btnSupprimer.onclick = () => supprimer(index);
+                cellAction.appendChild(btnSupprimer);
+                row.appendChild(cellAction);
+                
+                tbody.appendChild(row);
+                
+                total += livre.Prix;
+            });
+
+            document.getElementById("total-panier").textContent = `Total à payer: ${total.toFixed(2)} DH`;
+        }
+
+       
+        window.onload = charger;
+    </script>
+</body>
+</html>
